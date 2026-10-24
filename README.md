@@ -1,38 +1,15 @@
-<!-- portfolio:start -->
 <p align="center">
-  <img src="assets/readme-hero.svg" alt="MotionForge banner" width="100%" />
+  <img src="assets/readme-hero.svg" alt="MotionForge GSAP Laboratory Architectural Banner" width="100%" />
 </p>
 
-<h1 align="center">MotionForge</h1>
-
-<p align="center"><strong>A kinetic playground for scroll-driven motion, live snippets, and expressive web sections.</strong></p>
-
 <p align="center">
-<img alt="focus: GSAP motion" src="https://img.shields.io/badge/focus-GSAP%20motion-ff5349?style=for-the-badge&labelColor=111111" />
-  <img alt="surface: web editor" src="https://img.shields.io/badge/surface-web%20editor-ff5349?style=for-the-badge&labelColor=111111" />
-  <img alt="energy: high" src="https://img.shields.io/badge/energy-high-ff5349?style=for-the-badge&labelColor=111111" />
+  <img src="https://img.shields.io/badge/ENGINE-GSAP%20TIMELINE-0F172A?style=flat-square&labelColor=05080F&color=0284C7" alt="ENGINE: GSAP TIMELINE" />
+  <img src="https://img.shields.io/badge/OUTPUT-PRODUCTION%20CODE-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="OUTPUT: PRODUCTION CODE" />
+  <img src="https://img.shields.io/badge/TIMING-CUBIC%20BEZIER-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="TIMING: CUBIC BEZIER" />
+  <img src="https://img.shields.io/badge/STACK-JS%20%2B%20CSS3-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="STACK: JS + CSS3" />
 </p>
-
-## Kinetic Identity
-
-MotionForge is the loudest visual repo in the set: bold cards, moving text, scroll choreography, and copy-ready motion patterns.
-
-## What It Offers
-
-A motion showcase plus an editor-like surface for playing with animation ideas.
-
-## Run The Lab
-
-`npm install` then `npm run dev` or open the static page depending on your setup.
-
-## Portfolio Note
-
-This repository has its own visual identity inside the portfolio. The goal is that every project feels like a different product, not another copy of the same template.
-<!-- portfolio:end -->
 
 ---
-
-## Existing Project Notes
 
 # MotionForge
 
