@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "A visual GSAP motion builder for portfolio sections, scroll reveals, and animated web snippets.",
   "private": false,
+  "type": "module",
   "scripts": {
-    "check": "node --check src/app.js && node --check src/parallax.js",
+    "check": "node --check src/app.js && node --check src/copy.js && node --check src/codegen.js && node --check src/parallax.js",
+    "test": "node --test",
     "start": "python -m http.server 5240"
   },
   "keywords": [
@@ -15,6 +17,6 @@
     "portfolio",
     "motion-design"
   ],
-  "author": "Alfredo Oliva",
+  "author": "Alfredo Ramos Olivan",
   "license": "MIT"
 }

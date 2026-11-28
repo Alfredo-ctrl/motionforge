@@ -1,56 +1,63 @@
-<p align="center">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/ENGINE-GSAP%20TIMELINE-0F172A?style=flat-square&labelColor=05080F&color=0284C7" alt="ENGINE: GSAP TIMELINE" />
-  <img src="https://img.shields.io/badge/OUTPUT-PRODUCTION%20CODE-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="OUTPUT: PRODUCTION CODE" />
-  <img src="https://img.shields.io/badge/TIMING-CUBIC%20BEZIER-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="TIMING: CUBIC BEZIER" />
-  <img src="https://img.shields.io/badge/STACK-JS%20%2B%20CSS3-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="STACK: JS + CSS3" />
-</p>
-
----
-
 # MotionForge
 
-MotionForge is a visual GSAP + ScrollTrigger playground for building scroll-driven web sections.
-
-It shows the animation patterns directly in the page: kinetic text, sticky scenes, scrubbed scroll movement, floating labels, horizontal cards, live presets, and copy-ready HTML/CSS/JS.
+Hice MotionForge como un editor visual para aprender y probar animaciones con scroll usando GSAP y ScrollTrigger. Quería un espacio práctico donde tocar valores, ver el resultado al instante y entender cómo se traduce cada ajuste a código real.
 
 ![MotionForge preview](assets/motionforge-preview.svg)
 
-## What It Does
+## Qué incluye el editor
 
-- Demonstrates real scroll-controlled animation with GSAP ScrollTrigger.
-- Uses scrub, pin, labels, sticky scenes, floating tags, animated showcase cards, marquees, and horizontal movement.
-- Includes a friendly motion editor with presets, sliders, visible readouts, a playbar, and a changing preview scene.
-- Generates copy-ready HTML, CSS, and JavaScript.
-- Ships local GSAP, ScrollTrigger, and simpleParallax files so the demo does not depend on CDN loading.
-- Respects `prefers-reduced-motion`.
+El proyecto tiene un panel de controles junto a una vista previa en vivo. Para no partir de cero, incluí cuatro presets iniciales:
 
-## Run
+- Entrada hero
+- Tarjetas
+- Historia con scroll fijado
+- Galería
+
+Sobre cualquiera de ellos puedo modificar los siguientes parámetros en tiempo real:
+
+- Duración y distancia
+- Rotación y escala
+- Ease y dirección del movimiento
+- Tema visual
+- Opciones de scrub, pin y split de texto
+
+Cuando doy con una configuración que me sirve, el editor exporta el HTML, CSS y JS de esa receta para poder copiarlo a otra web.
+
+El botón "Sorprendeme" se queda: elige un preset y valores al azar para probar combinaciones rápido y ver cómo reacciona el preview.
+
+## Sección showcase y accesibilidad
+
+Además del editor, añadí una sección showcase que enseña por separado cada técnica aplicada: split de texto, pin, scrub y etiquetas flotantes.
+
+Tanto la interfaz como las animaciones respetan la preferencia `prefers-reduced-motion`, evitando movimientos si el usuario tiene activada esa opción en su sistema.
+
+## Dependencias locales
+
+Para trabajar sin depender de enlaces externos, las librerías están vendoreadas directamente dentro de `src/vendor`:
+
+- GSAP
+- ScrollTrigger
+- simpleParallax
+
+## Cómo ejecutarlo
+
+Para comprobar que todo está correcto y arrancar el servidor local ejecuto:
 
 ```bash
 npm run check
 npm run start
 ```
 
-Open:
+Con el servidor en marcha, hay que abrir `http://localhost:5240` en el navegador. (El editor usa módulos ES, así que hay que servirlo por HTTP; abrir `index.html` directo no funciona.)
 
-```text
-http://localhost:5240
+## Tests
+
+Las pruebas están en la carpeta `tests/` y se ejecutan con:
+
+```bash
+npm test
 ```
 
-You can also open `index.html` directly in a browser.
+## Autor
 
-## Stack
-
-- HTML
-- CSS
-- JavaScript
-- GSAP
-- ScrollTrigger
-- simpleParallax
-
-## Why It Exists
-
-Scroll animation is easier to understand when you can feel it in the page. MotionForge is a small visual lab for learning how GSAP motion works and exporting a clean starting point for real projects.
+Alfredo Ramos Olivan
