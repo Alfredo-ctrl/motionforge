@@ -1,168 +1,12 @@
+import { copy } from "./copy.js";
+import { jsSnippet, htmlSnippet, cssSnippet, directionVars } from "./codegen.js";
+
 (function () {
-  var storageKey = "motionforge.recipe.v2";
+  var storageKey = "motionforge.recipe";
   var activeTab = "html";
   var previewTimeline = null;
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var motionScale = prefersReducedMotion.matches ? 0.65 : 1;
-
-  var copy = {
-    es: {
-      navWhat: "Que hace",
-      navShowcase: "Showcase",
-      navScroll: "Scroll",
-      navBuilder: "Editor",
-      navExport: "Exportar",
-      heroKicker: "GSAP + ScrollTrigger playground",
-      heroLineOne: "Webs que se",
-      heroLineTwo: "mueven",
-      heroLineThree: "mientras bajas.",
-      heroText: "MotionForge te deja entender, probar y exportar animaciones con scroll sin perderte en codigo raro.",
-      tryScroll: "Baja y pruebalo",
-      openBuilder: "Abrir editor",
-      whatKicker: "Mas claro, menos humo",
-      whatTitle: "Esto no es una landing formal: es un mini laboratorio visual.",
-      ideaOneTitle: "Bajas la pagina",
-      ideaOneText: "Las escenas reaccionan al scroll: texto, etiquetas, tarjetas y capas se mueven contigo.",
-      ideaTwoTitle: "Ajustas una receta",
-      ideaTwoText: "Cambias preset, velocidad, direccion, escala, rotacion y estilo desde controles simples.",
-      ideaThreeTitle: "Copias el codigo",
-      ideaThreeText: "Exporta una base HTML, CSS y JS con GSAP para llevarla a otra web.",
-      showcaseKicker: "Showcase animado",
-      showcaseWordOne: "Texto",
-      showcaseWordTwo: "vivo",
-      showcaseWordThree: "con scroll.",
-      showcaseSubhead: "Esta parte esta hecha para sentirse como una demo: todo cambia mientras bajas, no solo aparece.",
-      phoneOne: "Texto entra con ritmo.",
-      phoneTwo: "Las tarjetas se apilan.",
-      phoneThree: "Las capas dan profundidad.",
-      phoneFour: "Copias y lo usas.",
-      stepOneTag: "Paso 1",
-      stepOneTitle: "Primero aparece la idea.",
-      stepOneText: "El usuario no lee una pared de texto: ve el mensaje entrando por partes, como un video corto pero dentro de la web.",
-      stepTwoTag: "Paso 2",
-      stepTwoTitle: "Luego el scroll controla la escena.",
-      stepTwoText: "Con scrub y pin, el avance depende de cuanto bajas. Eso crea esa vibra de TikTok/web interactiva que querias.",
-      stepThreeTag: "Paso 3",
-      stepThreeTitle: "Despues entran capas y etiquetas.",
-      stepThreeText: "Los elementos se cruzan, rotan y cambian de escala para que se sienta hecho a mano y no como plantilla repetida.",
-      stepFourTag: "Paso 4",
-      stepFourTitle: "Al final te llevas el codigo.",
-      stepFourText: "MotionForge no solo presume animaciones: te da una receta editable para copiarla en tus proyectos.",
-      effectsKicker: "Efectos incluidos",
-      effectsTitle: "Cada tarjeta enseña una idea de animacion.",
-      effectOne: "Titulos que aparecen palabra por palabra.",
-      effectTwo: "Una escena fija mientras el contenido avanza.",
-      effectThree: "Etiquetas que cruzan la pantalla con el scroll.",
-      effectFour: "Codigo base listo para adaptar.",
-      recipeKicker: "Editor rapido",
-      recipeTitle: "Arma tu movimiento.",
-      presetHero: "Entrada wow",
-      presetHeroDesc: "Para el primer pantallazo.",
-      presetCards: "Tarjetas vivas",
-      presetCardsDesc: "Paneles que entran en grupo.",
-      presetStory: "Historia con scroll",
-      presetStoryDesc: "Seccion fijada y narrativa.",
-      presetGallery: "Galeria con flow",
-      presetGalleryDesc: "Imagenes y etiquetas con profundidad.",
-      duration: "Duracion",
-      distance: "Distancia",
-      rotation: "Rotacion",
-      scale: "Escala",
-      direction: "Direccion",
-      theme: "Color",
-      splitText: "Separar texto",
-      pin: "Fijar seccion",
-      runMotion: "Animar preview",
-      randomize: "Sorprendeme",
-      saveRecipe: "Guardar",
-      livePreview: "Preview",
-      ready: "Listo",
-      running: "Animando",
-      exportKicker: "Codigo listo",
-      exportTitle: "Copia la receta y adaptala a tu web.",
-      copyCode: "Copiar",
-      saved: "Receta guardada",
-      copied: "Codigo copiado"
-    },
-    en: {
-      navWhat: "What it does",
-      navShowcase: "Showcase",
-      navScroll: "Scroll",
-      navBuilder: "Builder",
-      navExport: "Export",
-      heroKicker: "GSAP + ScrollTrigger playground",
-      heroLineOne: "Websites that",
-      heroLineTwo: "move",
-      heroLineThree: "as you scroll.",
-      heroText: "MotionForge helps you understand, test, and export scroll animations without getting lost in weird code.",
-      tryScroll: "Scroll the demo",
-      openBuilder: "Open builder",
-      whatKicker: "Clearer, less noise",
-      whatTitle: "This is not a formal landing page: it is a tiny visual lab.",
-      ideaOneTitle: "You scroll",
-      ideaOneText: "Scenes react to scroll: text, labels, cards, and layers move with you.",
-      ideaTwoTitle: "You tune a recipe",
-      ideaTwoText: "Change preset, speed, direction, scale, rotation, and style from simple controls.",
-      ideaThreeTitle: "You copy the code",
-      ideaThreeText: "Export an HTML, CSS, and JS base with GSAP for another website.",
-      showcaseKicker: "Animated showcase",
-      showcaseWordOne: "Living",
-      showcaseWordTwo: "text",
-      showcaseWordThree: "on scroll.",
-      showcaseSubhead: "This section is built to feel like a demo: everything changes while you scroll, not only when it appears.",
-      phoneOne: "Text enters with rhythm.",
-      phoneTwo: "Cards stack into place.",
-      phoneThree: "Layers add depth.",
-      phoneFour: "Copy it and ship it.",
-      stepOneTag: "Step 1",
-      stepOneTitle: "The idea appears first.",
-      stepOneText: "The user does not read a wall of text: the message arrives in pieces, like a short video inside the page.",
-      stepTwoTag: "Step 2",
-      stepTwoTitle: "Then scroll controls the scene.",
-      stepTwoText: "With scrub and pin, the progress depends on how far you scroll. That creates the interactive web feel you wanted.",
-      stepThreeTag: "Step 3",
-      stepThreeTitle: "Layers and labels join in.",
-      stepThreeText: "Elements cross, rotate, and scale so the interface feels handmade instead of template-like.",
-      stepFourTag: "Step 4",
-      stepFourTitle: "At the end, you take the code.",
-      stepFourText: "MotionForge does not only show animation: it gives you an editable recipe for your projects.",
-      effectsKicker: "Included effects",
-      effectsTitle: "Each card teaches one animation idea.",
-      effectOne: "Titles that appear word by word.",
-      effectTwo: "A fixed scene while content moves.",
-      effectThree: "Labels that cross the viewport with scroll.",
-      effectFour: "Starter code ready to adapt.",
-      recipeKicker: "Quick builder",
-      recipeTitle: "Build your motion.",
-      presetHero: "Wow entrance",
-      presetHeroDesc: "For the first screen.",
-      presetCards: "Living cards",
-      presetCardsDesc: "Panels that arrive as a group.",
-      presetStory: "Scroll story",
-      presetStoryDesc: "Pinned section and narrative.",
-      presetGallery: "Gallery flow",
-      presetGalleryDesc: "Images and labels with depth.",
-      duration: "Duration",
-      distance: "Distance",
-      rotation: "Rotation",
-      scale: "Scale",
-      direction: "Direction",
-      theme: "Color",
-      splitText: "Split text",
-      pin: "Pin section",
-      runMotion: "Animate preview",
-      randomize: "Surprise me",
-      saveRecipe: "Save",
-      livePreview: "Preview",
-      ready: "Ready",
-      running: "Running",
-      exportKicker: "Ready code",
-      exportTitle: "Copy the recipe and adapt it to your site.",
-      copyCode: "Copy",
-      saved: "Recipe saved",
-      copied: "Code copied"
-    }
-  };
 
   var presets = {
     hero: {
@@ -373,20 +217,6 @@
     });
   }
 
-  function directionVars() {
-    var distance = Number(state.distance);
-    if (state.direction === "down") {
-      return { y: -distance };
-    }
-    if (state.direction === "left") {
-      return { x: distance };
-    }
-    if (state.direction === "right") {
-      return { x: -distance };
-    }
-    return { y: distance };
-  }
-
   function runMotion() {
     if (!window.gsap) {
       return;
@@ -400,7 +230,7 @@
     window.gsap.set(selector, { clearProps: "all" });
     window.gsap.set(playheadFill, { scaleX: 0 });
 
-    var from = Object.assign(directionVars(), {
+    var from = Object.assign(directionVars(state), {
       autoAlpha: 0,
       rotation: Number(state.rotation),
       scale: Number(state.scale)
@@ -484,87 +314,24 @@
     refresh();
   }
 
-  function htmlSnippet() {
+  function localizedPreset() {
     var preset = presets[state.preset];
-    return "<section class=\"mf-scroll-scene\">\n" +
-      "  <div class=\"mf-pin\">\n" +
-      "    <span class=\"mf-label\">" + localize(preset.kicker) + "</span>\n" +
-      "    <h2 class=\"mf-title\">" + localize(preset.headline) + "</h2>\n" +
-      "    <p class=\"mf-copy\">" + localize(preset.text) + "</p>\n" +
-      "    <div class=\"mf-cards\">\n" +
-      preset.cards.map(function (card) {
-        return "      <article><strong>" + card.title + "</strong><span>" + (card[state.lang] || card.es) + "</span></article>";
-      }).join("\n") +
-      "\n    </div>\n" +
-      "  </div>\n" +
-      "</section>";
-  }
-
-  function cssSnippet() {
-    return ".mf-scroll-scene {\n" +
-      "  min-height: 220vh;\n" +
-      "  background: #f5f7f2;\n" +
-      "  color: #141414;\n" +
-      "}\n\n" +
-      ".mf-pin {\n" +
-      "  min-height: 100vh;\n" +
-      "  display: grid;\n" +
-      "  align-content: center;\n" +
-      "  gap: 1rem;\n" +
-      "  padding: clamp(1.2rem, 6vw, 6rem);\n" +
-      "  overflow: hidden;\n" +
-      "}\n\n" +
-      ".mf-label { width: max-content; padding: .45rem .65rem; border: 2px solid currentColor; border-radius: 999px; background: #ffd84d; font-weight: 900; }\n" +
-      ".mf-title { max-width: 900px; font-size: clamp(3rem, 9vw, 8rem); line-height: .82; }\n" +
-      ".mf-title .word { display: inline-block; }\n" +
-      ".mf-copy { max-width: 620px; color: #5c6462; font-size: 1.1rem; line-height: 1.6; }\n" +
-      ".mf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }\n" +
-      ".mf-cards article { min-height: 150px; border: 2px solid #141414; border-radius: 8px; padding: 1rem; background: white; box-shadow: 5px 5px 0 #141414; }\n" +
-      "@media (max-width: 760px) { .mf-cards { grid-template-columns: 1fr; } }";
-  }
-
-  function jsSnippet() {
-    var from = directionVars();
-    var axis = from.x ? "x: " + from.x : "y: " + from.y;
-    var trigger = state.scroll
-      ? "\n  scrollTrigger: {\n    trigger: \".mf-scroll-scene\",\n    start: \"top top\",\n    end: \"+=1400\",\n    scrub: " + state.scrub + ",\n    pin: " + Boolean(state.pin) + ",\n    snap: \"labelsDirectional\"\n  }"
-      : "";
-    var split = state.split
-      ? "document.querySelectorAll(\".mf-title\").forEach((title) => {\n  title.innerHTML = title.textContent.split(\" \").map((word) => `<span class=\"word\">${word}</span>`).join(\" \");\n});\n\n"
-      : "";
-
-    return "gsap.registerPlugin(ScrollTrigger);\n\n" +
-      split +
-      "const tl = gsap.timeline({" + trigger + "\n});\n\n" +
-      "tl.addLabel(\"start\")\n" +
-      "  .from(\".mf-label\", { y: 24, autoAlpha: 0, duration: 0.45 })\n" +
-      "  .addLabel(\"title\")\n" +
-      "  .from(\"" + (state.split ? ".mf-title .word" : ".mf-title") + "\", {\n" +
-      "    " + axis + ",\n" +
-      "    autoAlpha: 0,\n" +
-      "    rotation: " + state.rotation + ",\n" +
-      "    scale: " + state.scale + ",\n" +
-      "    duration: " + state.duration + ",\n" +
-      "    stagger: " + state.stagger + ",\n" +
-      "    ease: \"" + state.ease + "\"\n" +
-      "  })\n" +
-      "  .addLabel(\"cards\")\n" +
-      "  .from(\".mf-cards article\", {\n" +
-      "    " + axis + ",\n" +
-      "    autoAlpha: 0,\n" +
-      "    rotation: " + state.rotation + ",\n" +
-      "    scale: " + state.scale + ",\n" +
-      "    duration: " + (Number(state.duration) * 0.82).toFixed(2) + ",\n" +
-      "    stagger: " + (Number(state.stagger) + 0.04).toFixed(2) + ",\n" +
-      "    ease: \"" + state.ease + "\"\n" +
-      "  });";
+    return {
+      kicker: localize(preset.kicker),
+      headline: localize(preset.headline),
+      text: localize(preset.text),
+      cards: preset.cards.map(function (card) {
+        return { title: card.title, label: card[state.lang] || card.es };
+      })
+    };
   }
 
   function renderCode() {
+    var preset = localizedPreset();
     var snippets = {
-      html: htmlSnippet(),
+      html: htmlSnippet(preset),
       css: cssSnippet(),
-      js: jsSnippet()
+      js: jsSnippet(state, preset)
     };
     codeOutput.textContent = snippets[activeTab];
   }
